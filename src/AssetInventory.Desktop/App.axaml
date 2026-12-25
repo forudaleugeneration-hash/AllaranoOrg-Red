@@ -1,0 +1,30 @@
+﻿<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AssetInventory.Desktop.ViewModels"
+             xmlns:views="using:AssetInventory.Desktop.Views"
+             x:Class="AssetInventory.Desktop.App"
+             RequestedThemeVariant="Light">
+
+    <Application.Styles>
+        <FluentTheme />
+        <StyleInclude Source="avares://AssetInventory.Desktop/Styles/GlassTheme.axaml" />
+    </Application.Styles>
+
+    <Application.DataTemplates>
+        <DataTemplate DataType="vm:InventoryDashboardViewModel">
+            <views:InventoryDashboardView />
+        </DataTemplate>
+        <DataTemplate DataType="vm:EquipmentViewModel">
+            <views:EquipmentView />
+        </DataTemplate>
+        <DataTemplate DataType="vm:StationeryViewModel">
+            <views:StationeryView />
+        </DataTemplate>
+        <DataTemplate DataType="vm:DocumentsViewModel">
+            <views:DocumentsView />
+        </DataTemplate>
+        <DataTemplate DataType="vm:SyncSettingsViewModel">
+            <views:SyncSettingsView />
+        </DataTemplate>
+    </Application.DataTemplates>
+</Application>

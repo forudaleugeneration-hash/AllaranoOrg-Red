@@ -1,0 +1,122 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:AssetInventory.Desktop.ViewModels"
+             x:Class="AssetInventory.Desktop.Views.TypeTemplatesView"
+             x:DataType="vm:InventoryDashboardViewModel">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Spacing="14" Margin="0,0,4,12">
+
+            <!-- Добавить подкатегорию в одну из 3 категорий -->
+            <Border Classes="glass-card" Padding="18">
+                <StackPanel Spacing="10">
+                    <TextBlock FontSize="16" FontWeight="SemiBold" Foreground="#141C2B"
+                               Text="Добавить подкатегорию (Оргтехника / Комплектующее / Канцтовары)" />
+
+                    <Grid ColumnDefinitions="120,*,160,90,*,Auto" ColumnSpacing="8">
+                        <TextBox Grid.Column="0" Watermark="Код (PRN-LAS)" Text="{Binding NewTypeCode}" />
+                        <TextBox Grid.Column="1" Watermark="Название подкатегории" Text="{Binding NewTypeName}" />
+                        <ComboBox Grid.Column="2" HorizontalAlignment="Stretch"
+                                  ItemsSource="{Binding CategoryOptions}"
+                                  SelectedItem="{Binding NewTypeCategory}" />
+                        <TextBox Grid.Column="3" Watermark="Ед." Text="{Binding NewTypeUnit}" />
+                        <TextBox Grid.Column="4" Watermark="Примечание" Text="{Binding NewTypeNotes}" />
+                        <Button Grid.Column="5" Classes="glass-btn" Content="+ Добавить"
+                                Command="{Binding AddTypeCommand}" />
+                    </Grid>
+
+                    <TextBlock FontSize="12" Foreground="#55627A" Text="{Binding StatusMessage}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Добавить вид внутри подкатегории -->
+            <Border Classes="glass-card" Padding="18">
+                <StackPanel Spacing="10">
+                    <TextBlock FontSize="16" FontWeight="SemiBold" Foreground="#141C2B"
+                               Text="Добавить вид внутри подкатегории" />
+
+                    <Grid ColumnDefinitions="160,*,110,120,85,*,Auto" ColumnSpacing="8">
+                        <ComboBox Grid.Column="0" HorizontalAlignment="Stretch"
+                                  ItemsSource="{Binding TemplateCodeOptions}"
+                                  SelectedItem="{Binding SelectedTemplateCodeForVariant}" />
+                        <TextBox Grid.Column="1" Watermark="Название (напр. Снежана)" Text="{Binding NewVariantName}" />
+                        <TextBox Grid.Column="2" Watermark="Размер (А4)" Text="{Binding NewVariantSize}" />
+                        <TextBox Grid.Column="3" Watermark="Фасовка (50 лист.)" Text="{Binding NewVariantPackSpec}" />
+                        <TextBox Grid.Column="4" Watermark="Счёт (шт.)" Text="{Binding NewVariantUnit}" />
+                        <TextBox Grid.Column="5" Watermark="Примечание" Text="{Binding NewVariantNotes}" />
+                        <Button Grid.Column="6" Classes="glass-btn" Content="+ Вид"
+                                Command="{Binding AddTemplateVariantCommand}" />
+                    </Grid>
+
+                    <TextBlock FontSize="12" Foreground="#55627A" Text="{Binding VariantStatusMessage}" />
+                </StackPanel>
+            </Border>
+
+            <!-- Категории, критерии и виды -->
+            <ItemsControl ItemsSource="{Binding TemplateGroups}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <StackPanel Spacing="12" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:TemplateCategoryGroup">
+                        <Border Classes="glass-card" Padding="16">
+                            <Expander Classes="glass-expander" IsExpanded="{Binding IsExpanded}"
+                                      Background="Transparent" BorderThickness="0" Padding="0">
+                                <Expander.Header>
+                                    <Grid ColumnDefinitions="*,Auto" Margin="0,0,8,0">
+                                        <TextBlock Grid.Column="0" FontWeight="SemiBold" Foreground="#141C2B"
+                                                   Text="{Binding CategoryName}" />
+                                        <TextBlock Grid.Column="1" Foreground="#55627A" Margin="16,0,0,0"
+                                                   Text="{Binding SummaryLine}" />
+                                    </Grid>
+                                </Expander.Header>
+
+                                <StackPanel Spacing="10" Margin="0,12,0,0">
+                                    <Border Classes="glass-pill" Padding="12,8">
+                                        <ItemsControl ItemsSource="{Binding Criteria}">
+                                            <ItemsControl.ItemTemplate>
+                                                <DataTemplate>
+                                                    <TextBlock FontSize="12" Foreground="#55627A" Text="{Binding StringFormat='• {0}'}" />
+                                                </DataTemplate>
+                                            </ItemsControl.ItemTemplate>
+                                        </ItemsControl>
+                                    </Border>
+
+                                    <ItemsControl ItemsSource="{Binding Templates}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate x:DataType="vm:TypeTemplateRow">
+                                                <Border Classes="table-row-card" Margin="0,0,0,6">
+                                                    <StackPanel Spacing="6">
+                                                        <Grid ColumnDefinitions="110,*,70,1.2*" ColumnSpacing="8">
+                                                            <TextBlock Grid.Column="0" FontWeight="SemiBold" Foreground="#141C2B" Text="{Binding Code}" />
+                                                            <TextBlock Grid.Column="1" Foreground="#141C2B" Text="{Binding Name}" />
+                                                            <TextBlock Grid.Column="2" Foreground="#55627A" Text="{Binding Unit}" />
+                                                            <TextBlock Grid.Column="3" Foreground="#55627A" Text="{Binding Notes}" />
+                                                        </Grid>
+
+                                                        <ComboBox HorizontalAlignment="Stretch"
+                                                                  ItemsSource="{Binding Variants}"
+                                                                  SelectedItem="{Binding SelectedVariant}">
+                                                            <ComboBox.ItemTemplate>
+                                                                <DataTemplate x:DataType="vm:TemplateVariantItem">
+                                                                    <TextBlock Text="{Binding DisplayLine}" />
+                                                                </DataTemplate>
+                                                            </ComboBox.ItemTemplate>
+                                                        </ComboBox>
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </Expander>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

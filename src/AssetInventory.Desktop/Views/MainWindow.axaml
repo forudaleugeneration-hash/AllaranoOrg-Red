@@ -1,0 +1,64 @@
+﻿<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:AssetInventory.Desktop.ViewModels"
+        x:Class="AssetInventory.Desktop.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Allaranto — Учёт оргтехники и канцелярии"
+        Width="1280"
+        Height="800"
+        MinWidth="1000"
+        MinHeight="640"
+        ExtendClientAreaToDecorationsHint="True"
+        TransparencyLevelHint="AcrylicBlur, Blur, None"
+        Background="Transparent">
+
+    <Panel>
+        <Border Background="{StaticResource AiryBackdropBrush}" IsHitTestVisible="False" />
+
+        <Grid ColumnDefinitions="245,*" Margin="18,36,18,18">
+            <Border Grid.Column="0" Classes="glass-card" Padding="16" Margin="0,0,14,0">
+                <DockPanel LastChildFill="False">
+                    <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="4,2,4,18">
+                        <TextBlock FontSize="22" FontWeight="Bold" Foreground="#141C2B" Text="{Binding BrandTitle}" />
+                        <TextBlock FontSize="11" Foreground="#55627A" TextWrapping="Wrap" Text="{Binding EnvironmentBadge}" />
+                    </StackPanel>
+
+                    <StackPanel DockPanel.Dock="Top" Spacing="8">
+                        <Button Classes="nav-item" Command="{Binding ShowDashboardCommand}" Content="Обзор завода" />
+                        <Button Classes="nav-item" Command="{Binding ShowEquipmentCommand}" Content="Оргтехника" />
+                        <Button Classes="nav-item" Command="{Binding ShowStationeryCommand}" Content="Канцелярия" />
+                        <Button Classes="nav-item" Command="{Binding ShowTemplatesCommand}" Content="Типы и шаблоны" />
+                        <Button Classes="nav-item" Command="{Binding ShowSyncCommand}" Content="Связь с Allaranto" />
+                    </StackPanel>
+
+                    <Border DockPanel.Dock="Bottom" Classes="glass-pill" Padding="12">
+                        <StackPanel Spacing="2">
+                            <TextBlock FontSize="11" Foreground="#55627A" Text="СТАТУС ХРАНИЛИЩА" />
+                            <TextBlock FontSize="12" FontWeight="SemiBold" Foreground="#141C2B" Text="{Binding HeaderDbState}" />
+                        </StackPanel>
+                    </Border>
+                </DockPanel>
+            </Border>
+
+            <Grid Grid.Column="1" RowDefinitions="64,*">
+                <Border Grid.Row="0" Classes="glass-card" Padding="18,10" Margin="0,0,0,12">
+                    <DockPanel LastChildFill="False" VerticalAlignment="Center">
+                        <TextBlock DockPanel.Dock="Left" FontSize="17" FontWeight="SemiBold"
+                                   Foreground="#141C2B" VerticalAlignment="Center"
+                                   Text="{Binding SectionTitle}" />
+
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+                            <Border Classes="glass-pill" Padding="12,6">
+                                <TextBlock FontSize="12" FontWeight="Bold" Foreground="#141C2B" Text="{Binding HeaderQueueBadge}" />
+                            </Border>
+                            <Button Classes="glass-btn" MinWidth="88" HorizontalContentAlignment="Center"
+                                    Command="{Binding ShowDashboardCommand}" Content="Обзор" />
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <ContentControl Grid.Row="1" Content="{Binding CurrentView}" />
+            </Grid>
+        </Grid>
+    </Panel>
+</Window>

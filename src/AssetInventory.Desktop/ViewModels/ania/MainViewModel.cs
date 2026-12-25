@@ -1,0 +1,10 @@
+﻿using AssetInventory.Desktop.ViewModels.ania;
+using CommunityToolkit.Mvvm.ComponentModel;
+
+namespace AssetInventory.Desktop.ViewModels;
+
+public partial class MainViewModel : ViewModelBase
+{
+    [ObservableProperty]
+    public partial string Greeting { get; set; } = "Welcome to Avalonia!";
+}
